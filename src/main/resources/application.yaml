@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: JWT
+  datasource:
+    url: jdbc:mysql://localhost:3306/uniclub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: root123
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+jwt:
+  key: zYg7Tn/p9Fg7DJYUv98qshMvACK4Pojv9kMjUtFQKsM=
+
+file:
+  path: uploads
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:uniclub;NON_KEYWORDS=USER
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate.hbm2ddl.halt_on_error: true
+    show-sql: false
